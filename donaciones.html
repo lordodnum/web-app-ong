@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donaciones — ONG Apoyo Comunitario</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <a class="brand" href="index.html">ONG Apoyo Comunitario</a>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="proyectos.html">Proyectos</a></li>
+        <li><a href="donaciones.html">Donaciones</a></li>
+        <li><a href="voluntarios.html">Voluntarios</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Tu donación transforma vidas</h1>
+      <p>Elige un proyecto y realiza tu aporte de manera segura.</p>
+    </section>
+
+    <section class="formulario">
+      <h2>Formulario de donación</h2>
+
+      <form action="procesar_donacion.php" method="post"
+            onsubmit="return validarFormulario()">
+        <label for="proyecto">Proyecto:</label>
+        <select id="proyecto" name="id_proyecto" required>
+          <option value="">Seleccione un proyecto</option>
+          <option value="1">Educación Infantil</option>
+          <option value="2">Agua Potable</option>
+          <option value="3">Salud Comunitaria</option>
+          <option value="4">Reforestación</option>
+          <option value="5">Alimentación</option>
+        </select>
+
+        <label for="monto">Monto (CLP):</label>
+        <input type="number" id="monto" name="monto" min="500" required>
+
+        <label for="donante">Correo del donante:</label>
+        <input type="email" id="donante" name="email" required>
+
+        <input type="submit" value="Donar ahora">
+      </form>
+
+      <p class="nota">* Los montos se procesan con conexión segura y
+        sentencias preparadas para prevenir inyección SQL.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 ONG Apoyo Comunitario. Todos los derechos reservados.</p>
+  </footer>
+
+  <script>
+    function validarFormulario() {
+      const monto = document.getElementById('monto').value.trim();
+      if (monto === '' || Number(monto) < 500) {
+        alert('Ingresa un monto válido, mayor o igual a $500.');
+        return false;
+      }
+      return true;
+    }
+  </script>
+</body>
+</html>
