@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voluntarios — ONG Apoyo Comunitario</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <a class="brand" href="index.html">ONG Apoyo Comunitario</a>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="proyectos.html">Proyectos</a></li>
+        <li><a href="donaciones.html">Donaciones</a></li>
+        <li><a href="voluntarios.html">Voluntarios</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Sé parte del cambio como voluntario</h1>
+      <p>Regístrate y apoya las campañas de la organización.</p>
+    </section>
+
+    <section class="formulario">
+      <h2>Registro de voluntario</h2>
+      <form action="procesar_voluntario.php" method="post">
+        <label for="nombre">Nombre completo:</label>
+        <input type="text" id="nombre" name="nombre" required>
+
+        <label for="email">Correo electrónico:</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="area">Área de interés:</label>
+        <select id="area" name="area">
+          <option>Educación</option>
+          <option>Salud</option>
+          <option>Medio ambiente</option>
+          <option>Logística</option>
+        </select>
+
+        <input type="submit" value="Registrarme como voluntario">
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 ONG Apoyo Comunitario. Todos los derechos reservados.</p>
+  </footer>
+</body>
+</html>
